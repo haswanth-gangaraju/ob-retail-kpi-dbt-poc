@@ -1,0 +1,40 @@
+version: 2
+
+models:
+  - name: gold_daily_kpis
+    description: >
+      Daily retail KPIs combining revenue, margin, and conversion metrics.
+      Looker-ready — column names follow kpi_* convention aligning with LookML dimensions.
+      Grain: store × category × order_date.
+    columns:
+      - name: kpi_gross_revenue
+        tests:
+          - not_null
+      - name: kpi_net_revenue
+        tests:
+          - not_null
+      - name: kpi_gross_margin
+        tests:
+          - not_null
+      - name: kpi_basket_size
+        tests:
+          - not_null
+      - name: kpi_transaction_count
+        tests:
+          - not_null
+
+  - name: gold_monthly_kpis
+    description: >
+      Monthly rollup of all retail KPIs for finance and commercial reporting.
+      Board pack source — business units reference this table, not raw data.
+      Grain: business_unit × category_group × order_month.
+    columns:
+      - name: kpi_gross_revenue
+        tests:
+          - not_null
+      - name: kpi_margin_pct
+        tests:
+          - not_null
+      - name: kpi_transaction_count
+        tests:
+          - not_null

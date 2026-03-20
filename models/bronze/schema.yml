@@ -1,0 +1,61 @@
+version: 2
+
+models:
+  - name: stg_orders
+    description: >
+      Staged orders from source — type-cast, null-filtered, with safe derived fields.
+      No KPI business logic. Mirrors source schema with consistent types.
+    columns:
+      - name: order_id
+        description: Unique order identifier
+        tests:
+          - not_null
+          - unique
+      - name: store_id
+        description: Store identifier (FK to stg_stores / dim_store)
+        tests:
+          - not_null
+      - name: product_id
+        description: Product identifier (FK to stg_products / dim_product)
+        tests:
+          - not_null
+      - name: order_date
+        description: Date the order was placed
+        tests:
+          - not_null
+      - name: quantity
+        description: Number of units ordered (must be positive)
+        tests:
+          - not_null
+      - name: unit_price
+        description: Unit selling price at time of order
+        tests:
+          - not_null
+      - name: cost_of_goods
+        description: Unit cost of goods sold
+        tests:
+          - not_null
+      - name: refund_amount
+        description: Total refund amount for the order line (0 if no refund)
+        tests:
+          - not_null
+
+  - name: stg_products
+    description: >
+      Staged product catalogue — category normalised to uppercase, is_active cast to boolean.
+    columns:
+      - name: product_id
+        description: Unique product identifier
+        tests:
+          - not_null
+          - unique
+      - name: category
+        description: Product category (CLOTHING, FOOTWEAR, ACCESSORIES, OUTERWEAR)
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['CLOTHING', 'FOOTWEAR', 'ACCESSORIES', 'OUTERWEAR']
+      - name: is_active
+        description: Whether the product is currently active
+        tests:
+          - not_null

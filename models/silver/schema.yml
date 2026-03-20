@@ -1,0 +1,42 @@
+version: 2
+
+models:
+  - name: dim_product
+    description: Conformed product dimension with category groupings for KPI rollup.
+    columns:
+      - name: product_id
+        tests:
+          - not_null
+          - unique
+      - name: category_group
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['Apparel & Accessories', 'Footwear', 'Outerwear', 'Other']
+
+  - name: dim_store
+    description: Conformed store dimension with business unit alignment.
+    columns:
+      - name: store_id
+        tests:
+          - not_null
+          - unique
+      - name: business_unit
+        tests:
+          - not_null
+
+  - name: fct_orders
+    description: >
+      Orders fact table joined to product and store dimensions.
+      Contains raw transaction metrics only — KPI calculations are in kpi_library layer.
+    columns:
+      - name: order_id
+        tests:
+          - not_null
+          - unique
+      - name: quantity
+        tests:
+          - not_null
+      - name: gross_line_value
+        tests:
+          - not_null

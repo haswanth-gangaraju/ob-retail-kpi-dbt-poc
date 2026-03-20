@@ -1,0 +1,43 @@
+name: dbt CI — KPI Library Build & Test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  dbt-build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dbt-duckdb
+        run: pip install dbt-duckdb dbt-utils
+
+      - name: Install dbt packages
+        run: dbt deps
+        working-directory: .
+
+      - name: Load seed data
+        run: dbt seed --profiles-dir .
+        working-directory: .
+
+      - name: Run all dbt models
+        run: dbt run --profiles-dir .
+        working-directory: .
+
+      - name: Run all dbt tests (data contracts + singular tests)
+        run: dbt test --profiles-dir .
+        working-directory: .
+
+      - name: Generate dbt documentation
+        run: dbt docs generate --profiles-dir .
+        working-directory: .

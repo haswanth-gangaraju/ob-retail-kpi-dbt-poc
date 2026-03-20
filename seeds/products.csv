@@ -1,0 +1,6 @@
+product_id,product_name,category,brand,is_active
+PRD-001,Classic White Tee,Clothing,EssentialWear,true
+PRD-002,Slim Fit Jeans,Clothing,DenimCo,true
+PRD-003,Running Trainers,Footwear,PaceUp,true
+PRD-004,Cotton Socks 3-Pack,Accessories,EssentialWear,true
+PRD-005,Waterproof Jacket,Outerwear,WeatherShield,true

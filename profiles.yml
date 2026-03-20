@@ -1,0 +1,7 @@
+ob_retail_kpi:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "{{ env_var('DBT_DUCKDB_PATH', 'ob_retail_kpi.duckdb') }}"
+      threads: 4

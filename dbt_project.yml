@@ -1,0 +1,31 @@
+name: 'ob_retail_kpi'
+version: '1.0.0'
+config-version: 2
+
+profile: 'ob_retail_kpi'
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+
+target-path: "target"
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+models:
+  ob_retail_kpi:
+    bronze:
+      +materialized: view
+      +schema: bronze
+    silver:
+      +materialized: table
+      +schema: silver
+    kpi_library:
+      +materialized: table
+      +schema: kpi_library
+    gold:
+      +materialized: table
+      +schema: gold

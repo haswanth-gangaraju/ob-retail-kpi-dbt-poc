@@ -1,0 +1,53 @@
+version: 2
+
+models:
+  - name: kpi_revenue
+    description: >
+      Centralised revenue KPI definitions. All downstream views must reference this table —
+      no per-dashboard revenue SQL overrides permitted. Uses calculate_revenue macro.
+      Grain: store × category × order_date.
+    columns:
+      - name: kpi_gross_revenue
+        description: Total order value before refunds (quantity * unit_price)
+        tests:
+          - not_null
+      - name: kpi_net_revenue
+        description: Gross revenue minus refunds
+        tests:
+          - not_null
+      - name: kpi_refund_rate
+        description: Refunds as proportion of gross revenue (0-1 range)
+        tests:
+          - not_null
+
+  - name: kpi_margin
+    description: >
+      Centralised margin KPI definitions. Gross margin and margin % are owned here.
+      Uses calculate_margin macro. Grain: store × category × order_date.
+    columns:
+      - name: kpi_gross_margin
+        description: Net revenue minus total cost of goods sold
+        tests:
+          - not_null
+      - name: kpi_margin_pct
+        description: Gross margin as proportion of net revenue (0-1 range for profitable lines)
+        tests:
+          - not_null
+
+  - name: kpi_conversion
+    description: >
+      Centralised basket and conversion KPI definitions. Basket size and UPT are owned here.
+      Uses calculate_conversion macro. Grain: store × category × order_date.
+    columns:
+      - name: kpi_transaction_count
+        description: Distinct order count in the period
+        tests:
+          - not_null
+      - name: kpi_basket_size
+        description: Average net revenue per transaction
+        tests:
+          - not_null
+      - name: kpi_units_per_transaction
+        description: Average units sold per transaction
+        tests:
+          - not_null
